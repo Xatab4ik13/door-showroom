@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { categories, tagFilters, manufacturers as defaultManufacturers, materials as defaultMaterials, finishes as defaultFinishes, type Category, type Tag } from '@/data/catalog';
+import { categories, tagFilters, materials as defaultMaterials, finishes as defaultFinishes, type Category, type Tag } from '@/data/catalog';
 
 interface CatalogSidebarProps {
   selectedCategory: Category | 'all';
@@ -71,7 +71,7 @@ const CatalogSidebar = ({
 
   // Use dynamic values from API if available, otherwise defaults
   const manufacturersList = dynamicManufacturers && dynamicManufacturers.length > 0
-    ? dynamicManufacturers : defaultManufacturers;
+    ? dynamicManufacturers : [];
   const materialsList = dynamicMaterials && dynamicMaterials.length > 0
     ? dynamicMaterials : defaultMaterials;
   const colorsList = dynamicColors && dynamicColors.length > 0
@@ -331,6 +331,7 @@ const CatalogSidebar = ({
           ))}
         </FilterSection>
 
+        {manufacturersList.length > 0 && (
         <FilterSection title="Производитель" defaultOpen={false}>
           {manufacturersList.map((m) => (
             <CheckboxItem
@@ -341,6 +342,7 @@ const CatalogSidebar = ({
             />
           ))}
         </FilterSection>
+        )}
       </div>
     </aside>
   );

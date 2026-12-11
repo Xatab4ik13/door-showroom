@@ -8,7 +8,6 @@ import ProductSEO from '@/components/product/ProductSEO';
 import ProductRecommendations from '@/components/product/ProductRecommendations';
 import ProductOpeningTypes from '@/components/product/ProductOpeningTypes';
 
-import { catalogProducts } from '@/data/catalog';
 import { fetchProduct, fetchProducts, fetchProductExtras, type ApiProduct, type ProductExtras } from '@/lib/api';
 import { apiProductToCard } from '@/lib/productAdapter';
 import { parseDescription, stripSize, extractSize } from '@/lib/description';
@@ -64,9 +63,7 @@ const Product = () => {
       });
   }, [id]);
 
-  const product = apiProduct
-    ? apiProductToCard(apiProduct)
-    : catalogProducts.find((p) => p.id === id) || null;
+  const product = apiProduct ? apiProductToCard(apiProduct) : null;
 
   const parsedDesc = useMemo(() => parseDescription(apiProduct?.description), [apiProduct?.description]);
 

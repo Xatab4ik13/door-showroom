@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import ProductCard from '@/components/catalog/ProductCard';
-import { catalogProducts, type CatalogProduct } from '@/data/catalog';
+import type { CatalogProduct } from '@/data/catalog';
 import { fetchProducts, fetchProduct, fetchContent } from '@/lib/api';
 import { apiProductToCard } from '@/lib/productAdapter';
 
@@ -53,12 +53,15 @@ const PopularProducts = () => {
       } catch {}
 
       if (!cancelled) {
-        setProducts(catalogProducts.filter(p => p.tags.includes('popular')).slice(0, 4));
+        setProducts([]);
         setLoading(false);
       }
     })();
     return () => { cancelled = true; };
   }, []);
+
+  // No real products (API unavailable) — hide the block instead of showing placeholders.
+  if (!loading && products.length === 0) return null;
 
   return (
     <section className="py-16 md:py-24 px-4 md:px-8 lg:px-12">

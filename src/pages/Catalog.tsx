@@ -3,7 +3,7 @@ import { Filter, X, Loader2, ChevronLeft, ChevronRight, Search } from 'lucide-re
 import { useLocation, useSearchParams } from 'react-router-dom';
 import CatalogSidebar from '@/components/catalog/CatalogSidebar';
 import ProductCard from '@/components/catalog/ProductCard';
-import { catalogProducts as mockProducts, categories, type Category, type Tag } from '@/data/catalog';
+import { categories, type Category, type Tag } from '@/data/catalog';
 import { useProducts } from '@/hooks/useProducts';
 import { useFacets } from '@/hooks/useFacets';
 import { apiProductToCard } from '@/lib/productAdapter';
@@ -125,25 +125,16 @@ const Catalog = () => {
     order: sortOrder,
   });
 
-  // Convert API products to card format, or use mock data as fallback
+  // Only real API products are ever shown; a failed request shows an error state.
   const products = useMemo(() => {
-    if (isApi) {
-      // Size variants are merged into one card — show the model name without the size
-      return apiProducts.map(apiProductToCard).map(c => ({ ...c, name: stripSize(c.name) || c.name }));
-    }
-    if (loading || !error) return [];
-    return mockProducts;
-  }, [apiProducts, isApi, loading, error]);
+    if (!isApi) return [];
+    // Size variants are merged into one card — show the model name without the size
+    return apiProducts.map(apiProductToCard).map(c => ({ ...c, name: stripSize(c.name) || c.name }));
+  }, [apiProducts, isApi]);
 
-  const totalProducts = isApi ? total : products.length;
+  const totalProducts = isApi ? total : 0;
   const totalPages = Math.ceil(totalProducts / ITEMS_PER_PAGE);
-
-  // For mock data, do client-side pagination
-  const displayProducts = useMemo(() => {
-    if (isApi) return products;
-    const start = (page - 1) * ITEMS_PER_PAGE;
-    return products.slice(start, start + ITEMS_PER_PAGE);
-  }, [products, isApi, page]);
+  const displayProducts = products;
 
   // Capture at the card click, before the product route resets the scroll.
   const restoredRef = useRef(false);
@@ -395,7 +386,7 @@ const Catalog = () => {
         {/* Product grid */}
         <div className="flex-1 min-h-[80vh]">
           <p className="text-sm text-muted-foreground mb-4">
-            {loading ? 'Загрузка...' : `Найдено: ${totalProducts} товаров`}
+            {loading ? 'Загрузка...' : error ? '' : `Найдено: ${totalProducts} товаров`}
             {totalPages > 1 && !loading && ` · Страница ${page} из ${totalPages}`}
           </p>
 
@@ -413,6 +404,11 @@ const Catalog = () => {
               </div>
               {renderPagination()}
             </>
+          ) : error ? (
+            <div className="text-center py-20 text-muted-foreground">
+              <p className="text-lg">Каталог временно недоступен</p>
+              <p className="text-sm mt-1">Попробуйте обновить страницу чуть позже</p>
+            </div>
           ) : (
             <div className="text-center py-20 text-muted-foreground">
               <p className="text-lg">Ничего не найдено</p>

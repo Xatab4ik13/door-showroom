@@ -3,9 +3,9 @@ import { fireEvent, render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ProductConfigurator from '@/components/product/ProductConfigurator';
 import { CartProvider, useCart } from '@/contexts/CartContext';
-import { catalogProducts } from '@/data/catalog';
+import type { CatalogProduct } from '@/data/catalog';
 
-const product = { ...catalogProducts[0], id: 'panel-test', category: 'vhodnye' as const, price: 20000, oldPrice: undefined };
+const product: CatalogProduct = { id: 'panel-test', name: 'Тестовая дверь', category: 'vhodnye', tags: [], price: 20000, image: '', material: 'Металл', finish: 'Чёрный', manufacturer: 'Тест', colors: [] };
 const panels = [{ id: 11, name: 'Белая панель', image_url: null, price_modifier: 3000, sort_order: 0 }];
 
 function CartProbe() {

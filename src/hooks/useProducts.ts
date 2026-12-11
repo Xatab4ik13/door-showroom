@@ -25,7 +25,9 @@ export function useProducts(params?: ProductFilters) {
       })
       .catch((err) => {
         if (cancelled) return;
-        console.warn('[useProducts] API unavailable, using mock data:', err.message);
+        console.warn('[useProducts] API unavailable:', err.message);
+        setProducts([]);
+        setTotal(0);
         setError(err.message);
         setIsApi(false);
         setLoading(false);
