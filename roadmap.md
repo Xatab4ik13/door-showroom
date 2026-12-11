@@ -1,6 +1,6 @@
 # Tasks
 - [x] Remove demo products and demo manufacturers; catalog shows an error state when the API is unreachable (verified in preview).
-- [ ] Renew the expired TLS certificate of api.rusdoors.su (expired 2026-11-23); blocked on the user's VPS.
+- [x] TLS certificate of api.rusdoors.su renewed (valid until 2027-03-11); certbot container and weekly nginx reload enabled on the VPS.
 - [x] Item 8: hide erroneous article repeating technical data; verified on the live API's Плэй product and a genuine Фрейм article in preview; 3 regression tests passed.
 - [x] Item 7: implement persistent characteristic deletion while preserving supplier metadata; 5 PostgreSQL regression tests passed.
 - [ ] Item 7: verify admin save and reopen on the live site; blocked by VPS backend deployment and an authenticated admin session.
